@@ -1,0 +1,6 @@
+subapp:
+  name: mongo
+  port: 27017
+  targetPort: 27017
+  image:
+    uri: mongo

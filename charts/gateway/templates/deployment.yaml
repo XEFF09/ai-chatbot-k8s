@@ -1,0 +1,40 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: "{{ .Values.subapp.name }}-deployment"
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: {{ .Values.global.name }}
+    tier: {{ .Values.subapp.name }}
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: {{ .Values.global.name }}
+      tier: {{ .Values.subapp.name }}
+  template:
+    metadata:
+      namespace: {{ .Values.global.namespace }}
+      labels:
+        app: {{ .Values.global.name }}
+        tier: {{ .Values.subapp.name }}
+    spec:
+      containers:
+        - name: "{{ .Values.subapp.name }}-container"
+          image: "{{ .Values.subapp.image.uri }}:{{ .Values.subapp.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.subapp.targetPort }}
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
+          envFrom:
+            - secretRef:
+                name: "{{ .Values.subapp.name }}-secrets"
+            - configMapRef:
+                name: "{{ .Release.Name }}-config"

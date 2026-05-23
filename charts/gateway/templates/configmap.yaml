@@ -1,0 +1,9 @@
+kind: ConfigMap
+apiVersion: v1
+
+metadata:
+  name: "{{ .Release.Name }}-config"
+  namespace: {{ .Values.global.namespace }}
+
+data:
+  DB_URI: "mongodb://root:root@mongo-cluster.{{ .Values.global.namespace }}.svc.cluster.local:27017/ai-chatbot-db?authSource=admin"

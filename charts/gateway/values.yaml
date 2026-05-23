@@ -1,0 +1,10 @@
+subapp:
+  name: gateway
+  port: 3000
+  targetPort: 3000
+  image:
+    uri: xeff09/ai-chatbot-gateway
+    tag: latest
+doppler:
+  project: ai-chatbot-gateway
+  config: dev_personal

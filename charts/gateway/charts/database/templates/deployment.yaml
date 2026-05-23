@@ -1,0 +1,44 @@
+kind: Deployment
+apiVersion: apps/v1
+
+metadata:
+  name: "{{ .Values.subapp.name }}-deployment"
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: {{ .Values.global.name }}
+    tier: {{ .Values.subapp.name }}
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Values.global.name }}
+      tier: {{ .Values.subapp.name }}
+  template:
+    metadata:
+      namespace: {{ .Values.global.namespace }}
+      labels:
+        app: {{ .Values.global.name }}
+        tier: {{ .Values.subapp.name }}
+    spec:
+      containers:
+        - name: "{{ .Values.subapp.name }}-container"
+          image: {{ .Values.subapp.image.uri }}
+          ports:
+            - containerPort: {{ .Values.subapp.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: "{{ .Release.Name }}-config"
+          volumeMounts:
+            - name: "{{ .Values.subapp.name }}-data"
+              mountPath: /data/db
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              value: root
+
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              value: root
+      volumes:
+        - name: "{{ .Values.subapp.name }}-data"
+          persistentVolumeClaim:
+            claimName: "{{ .Values.subapp.name }}-pvc"

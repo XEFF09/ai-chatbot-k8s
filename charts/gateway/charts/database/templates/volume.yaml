@@ -1,0 +1,33 @@
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: "{{ .Values.subapp.name }}-pv"
+  labels:
+    type: local
+    app: {{ .Values.subapp.name }}
+    owner-namespace: "{{ .Values.subapp.name }}-volume"
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /tmp/mongo-data
+    type: DirectoryOrCreate
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: "{{ .Values.subapp.name }}-pvc"
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: {{ .Values.subapp.name }}
+    owner-namespace: "{{ .Values.subapp.name }}-volume"
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi

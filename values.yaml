@@ -1,0 +1,6 @@
+global:
+  name: ai-chatbot
+  namespace: dev
+  host: localhost
+  doppler:
+    namespace: doppler-operator-system

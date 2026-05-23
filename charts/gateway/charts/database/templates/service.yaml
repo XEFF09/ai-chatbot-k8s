@@ -1,0 +1,16 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: "{{ .Values.subapp.name }}-cluster"
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: {{ .Values.global.name }}
+    tier: {{ .Values.subapp.name }}
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ .Values.global.name }}
+    tier: {{ .Values.subapp.name }}
+  ports:
+    - port: {{ .Values.subapp.port }}
+      targetPort: {{ .Values.subapp.targetPort }}
